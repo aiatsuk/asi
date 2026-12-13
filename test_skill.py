@@ -534,6 +534,21 @@ class SubskillTests(unittest.TestCase):
                 self.assertLessEqual(set(commands), known)
                 self.assertNotIn('air', ' '.join(commands))
 
+    def test_falls_short_step_names_a_runnable_check_in_every_place(self):
+        check = 'check it can run (a test, a build or a script)'
+        texts = {
+            'autopilot block': skill.AUTOPILOT,
+            'asi-suggest': (ROOT / 'skills/asi/subskills/asi-suggest/SKILL.md').read_text(encoding='utf-8'),
+            'README': (ROOT / 'README.md').read_text(encoding='utf-8'),
+            'agent_usage': (ROOT / 'agent_usage.py').read_text(encoding='utf-8'),
+        }
+        for name, text in texts.items():
+            with self.subTest(name=name):
+                self.assertIn(check, text)
+                self.assertNotIn('self-check', text)
+        # Both copies of the insight text (terminal and dashboard script) carry it.
+        self.assertEqual(texts['agent_usage'].count(check), 2)
+
     def test_claude_install_links_each_subskill_and_codex_gets_none(self):
         code, output, errors = self.install('--target', 'both')
         self.assertEqual(code, 0, errors)

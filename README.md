@@ -283,7 +283,7 @@ The dashboard has a fifth tab, "Model fit", with the same period, project and ro
 
 ### What the guide says
 
-Start at the model and effort in the table; if the result falls short, add a self-check, raise effort one step, and only then go one model up at a lower effort.
+Start at the model and effort in the table; if the result falls short, give the model a check it can run (a test, a build or a script), raise effort one step, and only then go one model up at a lower effort.
 
 | Task class | Model | Effort (start, then up to) |
 | --- | --- | --- |

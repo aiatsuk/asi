@@ -27,7 +27,7 @@ Say which model, effort and modes fit the work in front of the user, based on th
    - **Now:** the current model and effort, and whether that fits, is more than needed, or may fall short.
    - **Why:** two or three reasons with numbers from the guide table.
    - **Switching:** only when you suggest a different model. Give the one-time re-write cost from the command output, and the cheaper route: `/compact` first, or a new session opened with a short written plan. A smaller model also cannot read the bigger model's earlier reasoning. Changing effort keeps the cache, so suggest that first when it is enough.
-   - **If it falls short:** add a self-check, then raise effort one step, then go one model up at a lower effort.
+   - **If it falls short:** give it a check it can run (a test, a build or a script), then raise effort one step, then go one model up at a lower effort.
 
 ## Rules
 

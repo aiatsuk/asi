@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 — 2026-12-13
+
+- The model-fit guide's first step when work falls short now says what to do: give it a check it can run (a test, a build or a script), instead of "add a self-check". The wording changes in the autopilot block, `/asi-suggest`, the `model-under` insight (terminal and dashboard) and the README. The autopilot block text reaches CLAUDE.md only after `asi autopilot on` or `asi rules apply`.
+
 ## 2.1.0 — 2026-11-10
 
 - Finish the ASI rename in current documentation, terminal examples, and the terminal package version. Legacy AISAD names remain only for migration and historical records.

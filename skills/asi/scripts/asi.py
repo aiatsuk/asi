@@ -529,7 +529,7 @@ For every subagent you spawn (Agent tool) and every agent call in a Workflow scr
 - multi-file implementation, debugging with an unknown cause, computer use or screenshots: opus, medium (high if it falls short)
 - architecture or migration plans, a lead that coordinates many agents, deep research: fable, medium (high if it falls short)
 
-When a piece fails: add a self-check, then raise effort one step, then go one model up at a lower effort. Where a result can be checked automatically, run it at low and re-run only the failures at high. Say each choice in a few words when you make it ("search: haiku").
+When a piece fails: give it a check it can run (a test, a build or a script), then raise effort one step, then go one model up at a lower effort. Where a result can be checked automatically, run it at low and re-run only the failures at high. Say each choice in a few words when you make it ("search: haiku").
 
 Never change the main session's own model or effort: a switch re-writes the whole cache. When the main thread's work has clearly moved to another class, say so in one line and suggest switching after /compact or in a new session.
 """
