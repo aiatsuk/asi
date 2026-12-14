@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.1 — 2026-12-13
+## 2.1.1 — 2026-12-14
 
 - The model-fit guide's first step when work falls short now says what to do: give it a check it can run (a test, a build or a script), instead of "add a self-check". The wording changes in the autopilot block, `/asi-suggest`, the `model-under` insight (terminal and dashboard) and the README. The autopilot block text reaches CLAUDE.md only after `asi autopilot on` or `asi rules apply`.
 - The main `asi` skill no longer pins `model: sonnet` and `effort: medium`; it sets `model: inherit` and no effort, so `/asi` runs on the session's model and effort instead of switching the model for one turn and re-writing the session's cache. The 1.4.4 pin below stays as history.
