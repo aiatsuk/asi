@@ -3,6 +3,9 @@
 ## 2.1.1 — 2026-12-13
 
 - The model-fit guide's first step when work falls short now says what to do: give it a check it can run (a test, a build or a script), instead of "add a self-check". The wording changes in the autopilot block, `/asi-suggest`, the `model-under` insight (terminal and dashboard) and the README. The autopilot block text reaches CLAUDE.md only after `asi autopilot on` or `asi rules apply`.
+- The main `asi` skill no longer pins `model: sonnet` and `effort: medium`; it sets `model: inherit` and no effort, so `/asi` runs on the session's model and effort instead of switching the model for one turn and re-writing the session's cache. The 1.4.4 pin below stays as history.
+- `/asi-suggest`, `/asi-ultraanalyze`, the README, ADR 0005 and a code comment no longer say without condition that changing effort keeps the cache. The API restarts the cache on a top-level effort change but not on a per-message one, so the text now points at the `effort-changes` finding, which measures it in the user's own sessions.
+- Autopilot now gives search, reading, summary and relay helpers Haiku at `medium` effort, the value the model-fit guide uses for those classes, instead of passing no effort. Like the change above, the new autopilot text reaches CLAUDE.md only after `asi autopilot on` or `asi rules apply`.
 
 ## 2.1.0 — 2026-11-10
 

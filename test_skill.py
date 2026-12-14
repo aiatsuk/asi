@@ -534,6 +534,39 @@ class SubskillTests(unittest.TestCase):
                 self.assertLessEqual(set(commands), known)
                 self.assertNotIn('air', ' '.join(commands))
 
+    def test_main_skill_inherits_the_model_and_names_no_effort(self):
+        text = (ROOT / 'skills/asi/SKILL.md').read_text(encoding='utf-8')
+        front = text.split('---\n')[1]
+        fields = {key.strip(): value.strip() for key, value in (line.split(':', 1) for line in front.splitlines() if ':' in line and not line.startswith(' '))}
+        self.assertEqual(fields['name'], 'asi')
+        self.assertEqual(fields['model'], 'inherit')
+        self.assertNotIn('effort', fields)
+
+    def test_effort_cache_claim_is_conditional_and_points_at_the_measurement(self):
+        texts = {
+            'asi-suggest': (ROOT / 'skills/asi/subskills/asi-suggest/SKILL.md').read_text(encoding='utf-8'),
+            'asi-ultraanalyze': (ROOT / 'skills/asi/subskills/asi-ultraanalyze/SKILL.md').read_text(encoding='utf-8'),
+            'README': (ROOT / 'README.md').read_text(encoding='utf-8'),
+            'ADR 0005': (ROOT / 'docs/agent/adr/0005-model-fit.md').read_text(encoding='utf-8'),
+            'agent_usage': (ROOT / 'agent_usage.py').read_text(encoding='utf-8'),
+        }
+        for name, text in texts.items():
+            with self.subTest(name=name):
+                self.assertNotIn('Changing effort keeps the cache', text)
+                self.assertNotIn('because changing effort keeps the cache', text)
+                self.assertNotIn('because changing it keeps the cache', text)
+                self.assertNotIn('Effort keeps the cache when it changes', text)
+                self.assertIn('effort-changes', text)
+
+    def test_autopilot_gives_haiku_helpers_the_guides_medium_effort(self):
+        line = next(line for line in skill.AUTOPILOT.splitlines() if line.startswith('- search, reading'))
+        self.assertTrue(line.endswith(': haiku, medium'), line)
+        self.assertNotIn('no effort passed', skill.AUTOPILOT)
+        # The same value the model-fit guide uses for these classes.
+        usage = module('agent_usage_fit', ROOT / 'agent_usage.py')
+        for key in ('extract', 'lookup'):
+            self.assertEqual(usage.FIT_CLASSES[key][1:4], ('haiku', 'medium', 'medium'))
+
     def test_falls_short_step_names_a_runnable_check_in_every_place(self):
         check = 'check it can run (a test, a build or a script)'
         texts = {

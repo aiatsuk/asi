@@ -524,7 +524,7 @@ AUTOPILOT = """\
 ## ASI autopilot: on
 
 For every subagent you spawn (Agent tool) and every agent call in a Workflow script, choose the model and effort for that piece of work and pass them explicitly. A model or effort already named by the agent definition, a skill, the workflow, repo routing or the user wins; fill in only where nothing is named.
-- search, reading, listing, fetching, log digging, summaries, relay or bookkeeping steps: haiku, no effort passed
+- search, reading, listing, fetching, log digging, summaries, relay or bookkeeping steps: haiku, medium
 - well-scoped coding from a clear spec, review, drafting, investigation: sonnet, medium (high for the harder ones)
 - multi-file implementation, debugging with an unknown cause, computer use or screenshots: opus, medium (high if it falls short)
 - architecture or migration plans, a lead that coordinates many agents, deep research: fable, medium (high if it falls short)

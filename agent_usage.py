@@ -735,7 +735,8 @@ def telemetry_summary(records):
 #   same requests through the same price rules, so there is one price table.
 #   Requests the collector cannot price are counted, never guessed.
 # - A main thread keeps one cache, so its model is judged per session; a
-#   subagent run per run; effort per unit, because changing it keeps the cache.
+#   subagent run per run; effort per unit (the effort-changes finding
+#   measures whether a change kept the cache).
 # =============================================================================
 
 FIT_SCHEMA = 1
