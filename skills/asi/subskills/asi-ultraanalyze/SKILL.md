@@ -39,6 +39,6 @@ Show model and effort use across sessions and explain where a different choice w
 ## Rules
 
 - Change nothing: no settings, no agent files. Offer changes; the user decides.
-- Main threads are judged per session, because a model switch re-writes the cache; subagents are judged per run; effort is judged per turn, because changing effort keeps the cache.
+- Main threads are judged per session, because a model switch re-writes the cache; subagents are judged per run; effort is judged per turn. Whether an effort change kept the cache in these sessions is the `effort-changes` finding: cite it rather than assuming.
 - The guide is a starting point. Where the user's own measurements say otherwise (for example reviewers kept on a stronger model after an A/B), say both and let the measurement win.
 - Savings are upper bounds on API-equivalent estimates, not invoices: a smaller model or lower effort can need more turns.

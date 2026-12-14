@@ -33,7 +33,7 @@ import webbrowser
 from statistics import NormalDist
 from urllib.parse import unquote
 
-VERSION = '2.1.0'
+VERSION = '2.1.1'
 PARSER_VERSION = 10
 PRICE_DATE = '2026-10-22'
 # USD / million tokens: uncached, read, 5m write, output. Claude 1h writes = 2x input.
@@ -735,7 +735,8 @@ def telemetry_summary(records):
 #   same requests through the same price rules, so there is one price table.
 #   Requests the collector cannot price are counted, never guessed.
 # - A main thread keeps one cache, so its model is judged per session; a
-#   subagent run per run; effort per unit, because changing it keeps the cache.
+#   subagent run per run; effort per unit (the effort-changes finding
+#   measures whether a change kept the cache).
 # =============================================================================
 
 FIT_SCHEMA = 1
@@ -1304,7 +1305,7 @@ def fit_summary(analysis,start=None,end=None,session=None,examples=8,include_tit
     if under:
         add('model-under','Work that may have been too hard for the model used',
             f"{len(under):,} units, ${sum(u['cost'] for u in under):,.0f}",
-            "A quality risk, not a cost: check whether these needed rework. The guide's order is add a self-check, raise "
+            "A quality risk, not a cost: check whether these needed rework. The guide's order is give the model a check it can run (a test, a build or a script), raise "
             'effort one step, then go one model up at a lower effort.',
             top(lambda u:u['verdict']=='under' and u['cost']>=.05,lambda u:u['cost']))
     opus_xhigh=[u for u in units if u['effort'] in ('xhigh','max') and u['used_tier']=='opus']
@@ -4108,7 +4109,7 @@ function fitFindings(view){
         'Search, reading and summary subagents are the guide’s first place for Haiku or Sonnet: a wrong answer is cheap to spot. Pass a model on the spawn or set it in the agent file.',top(inherit,'save_model'));
     const under=units.filter(u=>u.verdict==='under'&&(Number(u.cost)||0)>=.05);
     if(under.length)add('model-under','Work that may have been too hard for the model used',`${fitCount(under.length,'turn or run','turns and runs')}, ${usd(fitSum(under,'cost'))}`,
-        'A quality risk, not a cost: check whether these needed rework. The guide’s order is add a self-check, raise effort one step, then go one model up at a lower effort.',top(under,'cost'));
+        'A quality risk, not a cost: check whether these needed rework. The guide’s order is give the model a check it can run (a test, a build or a script), raise effort one step, then go one model up at a lower effort.',top(under,'cost'));
     const opusHigh=units.filter(u=>u.tier==='opus'&&['xhigh','max'].includes(u.effort));
     if(opusHigh.length)add('opus-xhigh','Opus at xhigh or max',`${usd(fitSum(opusHigh,'cost'))} across ${fitCount(opusHigh.length,'turn or run','turns and runs')}`,
         'In the guide’s tests Fable 5.2 at high matched Opus 5.5 at max for about half the cost per task. Where Opus at high falls short, try Fable at medium or high before raising Opus further.',top(opusHigh,'cost'));

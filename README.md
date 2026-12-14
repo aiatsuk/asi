@@ -283,7 +283,7 @@ The dashboard has a fifth tab, "Model fit", with the same period, project and ro
 
 ### What the guide says
 
-Start at the model and effort in the table; if the result falls short, add a self-check, raise effort one step, and only then go one model up at a lower effort.
+Start at the model and effort in the table; if the result falls short, give the model a check it can run (a test, a build or a script), raise effort one step, and only then go one model up at a lower effort.
 
 | Task class | Model | Effort (start, then up to) |
 | --- | --- | --- |
@@ -303,7 +303,7 @@ Start at the model and effort in the table; if the result falls short, add a sel
 - **Verdicts.** `over`: a smaller model would have covered it. `under`: the work may have been too hard for the model that ran, a quality risk to check. `effort-over` and `effort-under`: the effort was above or below the guide's range. `session`: see below. `fits`: no difference.
 - **Main threads are judged per session.** A main thread keeps one cache, and a model switch re-writes it, so its model is a per-session choice: the strongest model any substantial turn needed. A small turn in a session that also holds hard work gets the verdict `session`. That is not waste.
 - **Subagents are judged per run.** Each has its own context, so each could have had its own model.
-- **Effort is judged per unit.** Changing effort keeps the cache.
+- **Effort is judged per unit.** The API restarts the prompt cache on a top-level effort change but not on a per-message one; the `effort-changes` finding measures what effort changes did to the cache in your sessions.
 - **Savings** reprice the same requests on the guide's model through the same price rules as the rest of ASI, and apply the guide's effort ratios for Opus (low 0.33, medium 0.70, high 1.0, xhigh and max 2.5). Requests without a price are counted and left out.
 - **Cache events** from the main thread are listed too: model switches, full cache rewrites after an idle gap of more than five minutes (not after a compaction), calls above 200k tokens of context, Haiku calls above 100k, fast-mode calls, and effort changes.
 
