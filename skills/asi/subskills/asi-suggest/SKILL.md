@@ -31,6 +31,6 @@ Say which model, effort and modes fit the work in front of the user, based on th
 
 ## Rules
 
-- Do not change the model or effort yourself, even where a tool for it exists. The user switches.
+- Do not change the model or effort on your own initiative, even where a tool for it exists; the user decides. If the user then asks you to make the change you suggested, make exactly that change.
 - Do not recommend a switch for a little remaining work: say the current setup is fine to finish on.
 - Costs are API-equivalent estimates from local transcripts, not invoices. Say so once if you quote dollars.

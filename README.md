@@ -327,7 +327,7 @@ asi autopilot on|off|status|show  # model and effort for each subagent
 They keep one block between `<!-- asi:begin -->` and `<!-- asi:end -->` in `~/.claude/CLAUDE.md` (or in `CLAUDE_CONFIG_DIR`). Text outside the markers is never changed; a file that is not valid UTF-8, or whose markers are broken, is left untouched with an error. The switches are saved in `model-rules.json` in the data directory.
 
 - The **hint** asks Claude to open the reply to the first message of a main interactive session with a note of two or three lines: the task class, the guide's model and effort, and whether the current model fits. It is told to stay silent in subagents, headless runs, scripted prompts and fixed-format replies.
-- **Autopilot** asks Claude to choose and pass a model and effort for each subagent and workflow agent it spawns, where nothing is named already. It never switches the main session's model, because a switch re-writes the whole cache.
+- **Autopilot** asks Claude to choose and pass a model and effort for each subagent and workflow agent it spawns, where nothing is named already. It does not switch the main session's model on its own initiative, because a switch re-writes the whole cache; it makes that change only when you ask for it.
 - The two switches are independent and both start off: `asi rules on` writes only the hint, `asi autopilot on` only the autopilot rules. `status` shows what is switched on and whether the block is on disk. With both off, the block is removed. `rules apply` rewrites the block from the saved state.
 
 ### Skills for Claude Code

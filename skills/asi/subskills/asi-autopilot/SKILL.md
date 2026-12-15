@@ -6,7 +6,7 @@ argument-hint: "on | off | status [session]"
 
 # ASI autopilot
 
-With autopilot on, you pick the model and effort for each subagent and workflow agent by the guide "Which Claude model should you build with?", instead of letting them inherit the session's model. The main session's own model is never switched automatically: a switch re-writes the whole cache, so there you only suggest. For the same reason this skill sets no model or effort of its own: a one-turn model switch would re-write the session's cache.
+With autopilot on, you pick the model and effort for each subagent and workflow agent by the guide "Which Claude model should you build with?", instead of letting them inherit the session's model. The main session's own model is not switched on your own initiative: a switch re-writes the whole cache, so there you only suggest. If the user asks for a switch in the conversation, make exactly that change. For the same reason this skill sets no model or effort of its own: a one-turn model switch would re-write the session's cache.
 
 The argument is `$ARGUMENTS`. No argument means `status`.
 

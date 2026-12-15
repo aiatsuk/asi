@@ -531,7 +531,7 @@ For every subagent you spawn (Agent tool) and every agent call in a Workflow scr
 
 When a piece fails: give it a check it can run (a test, a build or a script), then raise effort one step, then go one model up at a lower effort. Where a result can be checked automatically, run it at low and re-run only the failures at high. Say each choice in a few words when you make it ("search: haiku").
 
-Never change the main session's own model or effort: a switch re-writes the whole cache. When the main thread's work has clearly moved to another class, say so in one line and suggest switching after /compact or in a new session.
+Do not change the main session's own model or effort on your own initiative: a model switch re-writes the whole cache. Change it only when the user asks for that change in this conversation. When the main thread's work has clearly moved to another class, say so in one line and suggest switching after /compact or in a new session.
 """
 
 
