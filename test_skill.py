@@ -534,6 +534,28 @@ class SubskillTests(unittest.TestCase):
                 self.assertLessEqual(set(commands), known)
                 self.assertNotIn('air', ' '.join(commands))
 
+    def test_every_rule_against_switching_the_model_says_the_user_can_ask_for_it(self):
+        texts = {
+            'autopilot block': skill.AUTOPILOT,
+            'asi': (ROOT / 'skills/asi/SKILL.md').read_text(encoding='utf-8'),
+            'asi-suggest': (ROOT / 'skills/asi/subskills/asi-suggest/SKILL.md').read_text(encoding='utf-8'),
+            'asi-autopilot': (ROOT / 'skills/asi/subskills/asi-autopilot/SKILL.md').read_text(encoding='utf-8'),
+        }
+        for name, text in texts.items():
+            with self.subTest(name=name):
+                self.assertIn('on your own initiative', text)
+                self.assertIn('user asks', text.replace('user then asks', 'user asks'))
+        # A bare "never" about the model or effort, with no way for the user to ask, must not come back
+        # in any text a session loads.
+        loaded = [ROOT / 'skills/asi/SKILL.md', ROOT / 'skills/asi/scripts/asi.py']
+        loaded += sorted((ROOT / 'skills/asi/subskills').glob('*/SKILL.md'))
+        for path in loaded:
+            with self.subTest(path=path.name):
+                for line in path.read_text(encoding='utf-8').splitlines():
+                    lowered = line.lower()
+                    if 'model' in lowered and ('never change' in lowered or 'never switch' in lowered):
+                        self.fail(f'{path}: {line.strip()[:120]}')
+
     def test_main_skill_inherits_the_model_and_names_no_effort(self):
         text = (ROOT / 'skills/asi/SKILL.md').read_text(encoding='utf-8')
         front = text.split('---\n')[1]

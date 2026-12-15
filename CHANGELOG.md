@@ -2,7 +2,7 @@
 
 ## 2.1.2 — 2026-12-15
 
-- The two rules that said never to change the main session's model or effort now keep their reason and state the exception. In the autopilot block and `/asi-suggest` (and the matching sentence in `/asi-autopilot`), the model does not switch on its own initiative, because a model switch re-writes the whole cache; when the user asks for a change in the conversation, it makes exactly that change. Before, a bare "never" could make the model refuse even when the user had just asked to switch. The autopilot block text reaches CLAUDE.md only after `asi autopilot on` or `asi rules apply`.
+- The two rules that said never to change the main session's model or effort now keep their reason and state the exception. In the autopilot block, `/asi-suggest`, the main `asi` skill and `/asi-autopilot`, the model does not switch on its own initiative, because a model switch re-writes the whole cache; when the user asks for a change in the conversation, it makes exactly that change. Before, a bare "never" could make the model refuse even when the user had just asked to switch. The autopilot block text reaches CLAUDE.md only after `asi autopilot on` or `asi rules apply`.
 
 ## 2.1.1 — 2026-12-14
 
